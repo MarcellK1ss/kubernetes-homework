@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: aykc2w
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+    - protocol: TCP
+      port: 6767
+      targetPort: 5000

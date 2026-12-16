@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: aykc2w
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        location / {
+            root /usr/share/nginx/html;
+            index index.html;
+        }
+
+        location /api/message {
+            proxy_pass http://python-backend:6767;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+
+        location /api/info {
+            proxy_pass http://python-backend:6767;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+
+        location /api/compute {
+            proxy_pass http://python-backend:6767;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_read_timeout 30s;
+        }
+
+        location /health {
+            proxy_pass http://python-backend:6767;
+            proxy_set_header Host $host;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Kubernetes Homework - Two-Tier WebApp</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+        button { padding: 10px 16px; margin: 6px 6px 6px 0; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 14px; border-radius: 6px; overflow-x: auto; }
+      </style>
+    </head>
+    <body>
+      <h1>Kubernetes Homework – Two-Tier Web Application</h1>
+      <p>Nginx frontend communicating with the Python backend via Kubernetes Service DNS.</p>
+      <div>
+        <button onclick="callApi('/api/message')">Get Backend Message</button>
+        <button onclick="callApi('/api/info')">Get Backend Info</button>
+        <button onclick="callApi('/api/compute?seconds=3')">Run CPU Compute (3s)</button>
+      </div>
+      <h3>Response:</h3>
+      <pre id="output">Click a button to send a request...</pre>
+      <script>
+        async function callApi(path) {
+          const out = document.getElementById('output');
+          out.textContent = 'Loading ' + path + '...';
+          try {
+            const res = await fetch(path);
+            const text = await res.text();
+            out.textContent = `HTTP ${res.status}\n${text}`;
+          } catch (err) {
+            out.textContent = 'Error: ' + err;
+          }
+        }
+      </script>
+    </body>
+    </html>
