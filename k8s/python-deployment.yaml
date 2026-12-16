@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: python-backend
-          image: marcellkissss/megajanlott_feladat_python
+          image: marcellkissss/megajanlott_feladat_python:1.0
           imagePullPolicy: Always
           ports:
             - containerPort: 5000
