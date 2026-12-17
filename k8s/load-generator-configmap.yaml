@@ -5,6 +5,6 @@ metadata:
   namespace: aykc2w
 data:
   BACKEND_URL: "http://python-backend:6767"
-  REQUEST_INTERVAL: "15"
+  REQUEST_INTERVAL: "30"
   COMPUTE_DURATION: "1"
   CONCURRENT_REQUESTS: "1"

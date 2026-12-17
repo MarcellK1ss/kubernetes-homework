@@ -51,7 +51,7 @@ data:
       </style>
     </head>
     <body>
-      <h1>Kubernetes Homework – Two-Tier Web Application</h1>
+      <h1>Kubernetes Homework – Two-Tier Web Application (8. - config updated)</h1>
       <p>Nginx frontend communicating with the Python backend via Kubernetes Service DNS.</p>
       <div>
         <button onclick="callApi('/api/message')">Get Backend Message</button>

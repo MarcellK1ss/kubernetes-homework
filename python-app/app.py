@@ -8,8 +8,8 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-APP_VERSION = os.getenv("APP_VERSION", "1.0")
-APP_MESSAGE = os.getenv("APP_MESSAGE", "Hello from Python!")
+APP_VERSION = os.getenv("APP_VERSION", "2.0")
+APP_MESSAGE = os.getenv("APP_MESSAGE", "Hello from Python v2.0!")
 
 
 def calculate_primes(duration_seconds: float) -> int:
